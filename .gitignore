@@ -480,3 +480,5 @@ $RECYCLE.BIN/
 *.lnk
 
 .idea
+prompt-refine.txt
+.github/copilot-instructions.md
