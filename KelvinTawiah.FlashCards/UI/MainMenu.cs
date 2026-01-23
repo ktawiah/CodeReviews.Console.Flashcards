@@ -63,8 +63,16 @@ public class MainMenu
                 case "D":
                     await DeleteStackAsync(stacks);
                     break;
-                case "S" when stacks.Any():
-                    await StudyAllStacksAsync();
+                case "S":
+                    if (stacks.Any())
+                    {
+                        await StudyAllStacksAsync();
+                    }
+                    else
+                    {
+                        Console.WriteLine("\nInvalid choice. Press any key to continue...");
+                        Console.ReadKey();
+                    }
                     break;
                 default:
                     if (int.TryParse(choice, out int stackIndex) && stackIndex >= 1 && stackIndex <= stacks.Count)
