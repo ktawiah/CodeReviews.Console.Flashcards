@@ -120,22 +120,39 @@ public class MainMenu
         }
 
         Console.Write("\nEnter stack number to delete (or 0 to cancel): ");
-        if (int.TryParse(Console.ReadLine(), out int index) && index >= 1 && index <= stacks.Count)
+        if (int.TryParse(Console.ReadLine(), out int index))
         {
-            var stack = stacks[index - 1];
-            Console.Write($"Are you sure you want to delete '{stack.Name}' and all its flashcards? (Y/N): ");
-            var confirm = Console.ReadLine()?.Trim().ToUpper();
-
-            if (confirm == "Y")
+            if (index == 0)
             {
-                _context.Stacks.Remove(stack);
-                await _context.SaveChangesAsync();
-                Console.WriteLine($"\nStack '{stack.Name}' deleted successfully! Press any key to continue...");
+                return; // Cancel
+            }
+            else if (index >= 1 && index <= stacks.Count)
+            {
+                var stack = stacks[index - 1];
+                Console.Write($"Are you sure you want to delete '{stack.Name}' and all its flashcards? (Y/N): ");
+                var confirm = Console.ReadLine()?.Trim().ToUpper();
+
+                if (confirm == "Y")
+                {
+                    _context.Stacks.Remove(stack);
+                    await _context.SaveChangesAsync();
+                    Console.WriteLine($"\nStack '{stack.Name}' deleted successfully! Press any key to continue...");
+                }
+                else
+                {
+                    Console.WriteLine("\nDeletion cancelled. Press any key to continue...");
+                }
+                Console.ReadKey();
             }
             else
             {
-                Console.WriteLine("\nDeletion cancelled. Press any key to continue...");
+                Console.WriteLine("Invalid stack number. Press any key to continue...");
+                Console.ReadKey();
             }
+        }
+        else
+        {
+            Console.WriteLine("Invalid input. Press any key to continue...");
             Console.ReadKey();
         }
     }

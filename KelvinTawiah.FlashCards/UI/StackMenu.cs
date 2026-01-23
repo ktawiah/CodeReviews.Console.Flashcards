@@ -131,6 +131,11 @@ public class StackMenu
             Console.WriteLine("\nPress any key to continue...");
             Console.ReadKey();
         }
+        else
+        {
+            Console.WriteLine("Invalid flashcard number. Press any key to continue...");
+            Console.ReadKey();
+        }
     }
 
     private async Task AddFlashcardAsync(Stack stack)
@@ -217,6 +222,11 @@ public class StackMenu
             Console.WriteLine("\nFlashcard updated successfully! Press any key to continue...");
             Console.ReadKey();
         }
+        else
+        {
+            Console.WriteLine("Invalid flashcard number. Press any key to continue...");
+            Console.ReadKey();
+        }
     }
 
     private async Task DeleteFlashcardAsync(Stack stack, StackDto stackDto)
@@ -247,6 +257,11 @@ public class StackMenu
             {
                 Console.WriteLine("\nDeletion cancelled. Press any key to continue...");
             }
+            Console.ReadKey();
+        }
+        else
+        {
+            Console.WriteLine("Invalid flashcard number. Press any key to continue...");
             Console.ReadKey();
         }
     }
