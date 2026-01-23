@@ -28,14 +28,14 @@ public class FlashcardsDbContext : DbContext
         modelBuilder.Entity<StudySession>()
             .Property(ss => ss.StudiedAt)
             .HasConversion(
-                v => v.ToUniversalTime(),
+                v => v.Kind == DateTimeKind.Utc ? v : v.ToUniversalTime(),
                 v => DateTime.SpecifyKind(v, DateTimeKind.Utc));
 
         // Configure CreatedAt to use UTC
         modelBuilder.Entity<Stack>()
             .Property(s => s.CreatedAt)
             .HasConversion(
-                v => v.ToUniversalTime(),
+                v => v.Kind == DateTimeKind.Utc ? v : v.ToUniversalTime(),
                 v => DateTime.SpecifyKind(v, DateTimeKind.Utc));
     }
 }

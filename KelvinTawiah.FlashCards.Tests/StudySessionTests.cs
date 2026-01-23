@@ -169,4 +169,52 @@ public class StudySessionTests
         Assert.Contains(allSessions, s => s.Id == session2.Id);
         Assert.Contains(allSessions, s => s.Id == session3.Id);
     }
+
+    [Fact]
+    public async Task RecordStudySessionAsync_ThrowsException_WhenStackIdIsInvalid()
+    {
+        // Arrange
+        using var context = CreateInMemoryContext();
+        var service = new StudySessionService(context);
+
+        // Act & Assert
+        await Assert.ThrowsAsync<ArgumentException>(() =>
+            service.RecordStudySessionAsync(0, 10, 2, 3, 4, 1, 75.5m));
+    }
+
+    [Fact]
+    public async Task RecordStudySessionAsync_ThrowsException_WhenCountIsNegative()
+    {
+        // Arrange
+        using var context = CreateInMemoryContext();
+        var service = new StudySessionService(context);
+
+        // Act & Assert
+        await Assert.ThrowsAsync<ArgumentException>(() =>
+            service.RecordStudySessionAsync(1, 10, -1, 3, 4, 1, 75.5m));
+    }
+
+    [Fact]
+    public async Task RecordStudySessionAsync_ThrowsException_WhenSumExceedsTotal()
+    {
+        // Arrange
+        using var context = CreateInMemoryContext();
+        var service = new StudySessionService(context);
+
+        // Act & Assert - Sum (2+3+4+2=11) exceeds total (10)
+        await Assert.ThrowsAsync<ArgumentException>(() =>
+            service.RecordStudySessionAsync(1, 10, 2, 3, 4, 2, 75.5m));
+    }
+
+    [Fact]
+    public async Task RecordStudySessionAsync_ThrowsException_WhenScoreIsOutOfRange()
+    {
+        // Arrange
+        using var context = CreateInMemoryContext();
+        var service = new StudySessionService(context);
+
+        // Act & Assert
+        await Assert.ThrowsAsync<ArgumentException>(() =>
+            service.RecordStudySessionAsync(1, 10, 2, 3, 4, 1, 150m));
+    }
 }
