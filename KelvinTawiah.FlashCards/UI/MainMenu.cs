@@ -53,32 +53,32 @@ public class MainMenu
 
             var choice = Console.ReadLine()?.Trim().ToUpper();
 
-            if (choice == "Q")
+            switch (choice)
             {
-                break;
-            }
-            else if (choice == "C")
-            {
-                await CreateStackAsync();
-            }
-            else if (choice == "D")
-            {
-                await DeleteStackAsync(stacks);
-            }
-            else if (choice == "S" && stacks.Any())
-            {
-                await StudyAllStacksAsync();
-            }
-            else if (int.TryParse(choice, out int stackIndex) && stackIndex >= 1 && stackIndex <= stacks.Count)
-            {
-                var selectedStack = stacks[stackIndex - 1];
-                var stackMenu = new StackMenu(_context, selectedStack.Id);
-                await stackMenu.ShowAsync();
-            }
-            else
-            {
-                Console.WriteLine("\nInvalid choice. Press any key to continue...");
-                Console.ReadKey();
+                case "Q":
+                    return;
+                case "C":
+                    await CreateStackAsync();
+                    break;
+                case "D":
+                    await DeleteStackAsync(stacks);
+                    break;
+                case "S" when stacks.Any():
+                    await StudyAllStacksAsync();
+                    break;
+                default:
+                    if (int.TryParse(choice, out int stackIndex) && stackIndex >= 1 && stackIndex <= stacks.Count)
+                    {
+                        var selectedStack = stacks[stackIndex - 1];
+                        var stackMenu = new StackMenu(_context, selectedStack.Id);
+                        await stackMenu.ShowAsync();
+                    }
+                    else
+                    {
+                        Console.WriteLine("\nInvalid choice. Press any key to continue...");
+                        Console.ReadKey();
+                    }
+                    break;
             }
         }
     }

@@ -39,31 +39,6 @@ A console-based flashcard application for studying and memorizing information us
 - SQL Server / In-Memory Database
 - Console UI
 
-## Project Structure
-
-```
-KelvinTawiah.FlashCards/
-├── Entities/
-│   ├── Stack.cs
-│   ├── Flashcard.cs
-│   └── StudySession.cs
-├── DTOs/
-│   ├── StackDto.cs
-│   ├── FlashcardDto.cs
-│   └── StudySessionDto.cs
-├── Data/
-│   ├── FlashcardsDbContext.cs
-│   └── FlashcardsDbContextFactory.cs
-├── Services/
-│   └── MappingService.cs
-├── UI/
-│   ├── MainMenu.cs
-│   ├── StackMenu.cs
-│   └── StudySessionManager.cs
-├── Migrations/
-└── Program.cs
-```
-
 ## Database Schema
 
 ### Stack
