@@ -70,7 +70,7 @@ public class MainMenu
                     }
                     else
                     {
-                        Console.WriteLine("\nInvalid choice. Press any key to continue...");
+                        Console.WriteLine("\nNo stacks available to study. Press any key to continue...");
                         Console.ReadKey();
                     }
                     break;
