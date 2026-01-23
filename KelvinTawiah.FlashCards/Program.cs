@@ -11,20 +11,41 @@ var configuration = new ConfigurationBuilder()
 
 // Setup DbContext
 var optionsBuilder = new DbContextOptionsBuilder<FlashcardsDbContext>();
-optionsBuilder.UseSqlServer(configuration.GetConnectionString("FlashcardsDb"));
+var useInMemory = configuration.GetValue<bool>("UseInMemoryDatabase");
+
+if (useInMemory)
+{
+    optionsBuilder.UseInMemoryDatabase("FlashcardsDb");
+    Console.WriteLine("Using in-memory database.\n");
+}
+else
+{
+    optionsBuilder.UseSqlServer(configuration.GetConnectionString("FlashcardsDb"));
+}
 
 using var context = new FlashcardsDbContext(optionsBuilder.Options);
 
 // Ensure database is created
 try
 {
-    await context.Database.MigrateAsync();
-    Console.WriteLine("Database ready.\n");
+    if (!useInMemory)
+    {
+        await context.Database.MigrateAsync();
+        Console.WriteLine("Database ready.\n");
+    }
+    else
+    {
+        await context.Database.EnsureCreatedAsync();
+    }
 }
 catch (Exception ex)
 {
     Console.WriteLine($"Database error: {ex.Message}");
-    Console.WriteLine("Please ensure SQL Server LocalDB is running.");
+    if (!useInMemory)
+    {
+        Console.WriteLine("Please ensure SQL Server LocalDB is running.");
+        Console.WriteLine("Or set UseInMemoryDatabase to true in appsettings.json for testing.");
+    }
     Console.WriteLine("Press any key to exit...");
     Console.ReadKey();
     return;
