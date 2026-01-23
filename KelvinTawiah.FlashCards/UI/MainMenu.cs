@@ -46,7 +46,7 @@ public class MainMenu
             if (stacks.Any())
             {
                 Console.WriteLine("S - Study All Stacks");
-                Console.WriteLine("1-{0} - Manage specific stack", stacks.Count);
+                Console.WriteLine($"1-{stacks.Count} - Manage specific stack");
             }
             Console.WriteLine("Q - Quit");
             Console.Write("\nChoice: ");
