@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="KelvinTawiah.FlashCards.Tests/KelvinTawiah.FlashCards.Tests.csproj" />
   <Project Path="KelvinTawiah.FlashCards/KelvinTawiah.FlashCards.csproj" />
 </Solution>
